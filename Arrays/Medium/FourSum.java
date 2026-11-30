@@ -18,6 +18,8 @@ public class FourSum{
     target = sc.nextInt();
     BruteForce(arr ,n,target);
 
+    // Better Set Approach
+    BetterSet(arr ,n ,target);
     sc.close();
   }
 
@@ -41,5 +43,9 @@ public class FourSum{
     if(!found ){
       System.out.println("No quadruplet found.");
     }
+  }
+
+  static void BetterApproach(int arr[] ,int n ,int target){
+    
   }
 }
