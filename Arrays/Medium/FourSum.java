@@ -64,10 +64,19 @@ public class FourSum{
             temp.add(fourth);
             Collections.sort(temp);
 
-            as
+            ans.add(temp);
           }
+          hashSet.add(arr[k]);
         }
       }
+    }
+
+    //Quadruplet check 
+    if (ans.isEmpty()){
+      System.out.println("No quadruplet found.");
+    }
+    for(List<Integer> quad :ans){
+      System.out.println(quad);
     }
   }
 }
