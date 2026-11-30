@@ -1,5 +1,5 @@
 
-import java.util.Scanner;
+import java.util.*;
 public class FourSum{
   public static void main(String[] args) {
     int n;
@@ -45,7 +45,29 @@ public class FourSum{
     }
   }
 
-  static void BetterApproach(int arr[] ,int n ,int target){
-    
+  static void BetterSet(int arr[] ,int n ,int target){
+    Set<List<Integer>> ans = new HashSet<>();
+
+    for(int i=0;i<n;i++){
+      for(int j=0;j<n;j++){
+        HashSet<Integer> hashSet = new HashSet<>();
+
+        for(int k = j+1 ;k<n ;k++){
+          int sum = arr[i] + arr[j]+ arr[k];
+
+          int fourth = target-sum;
+          if(hashSet.contains(fourth)){
+            List<Integer> temp = new ArrayList<>();
+            temp.add(arr[i]);
+            temp.add(arr[j]);
+            temp.add(arr[k]);
+            temp.add(fourth);
+            Collections.sort(temp);
+
+            as
+          }
+        }
+      }
+    }
   }
 }
