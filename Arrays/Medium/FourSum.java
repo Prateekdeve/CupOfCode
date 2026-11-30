@@ -45,6 +45,7 @@ public class FourSum{
     }
   }
 
+  // Better Approach -> O(n^3)* log(n)
   static void BetterSet(int arr[] ,int n ,int target){
     Set<List<Integer>> ans = new HashSet<>();
 
