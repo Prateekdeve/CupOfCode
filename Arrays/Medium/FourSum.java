@@ -20,6 +20,9 @@ public class FourSum{
 
     // Better Set Approach
     BetterSet(arr ,n ,target);
+
+    // Optimal Approach 
+    Optimal(arr ,n ,target);
     sc.close();
   }
 
@@ -78,6 +81,53 @@ public class FourSum{
     }
     for(List<Integer> quad :ans){
       System.out.println(quad);
+    }
+  }
+
+  // Optimal Approach  =>
+  static void Optimal(int arr[] ,int n ,int target){
+    List<List<Integer>> answer = new ArrayList<>();
+
+    Arrays.sort(arr);
+
+    for(int first =0;first <n-3;first++){
+      if(first >0 && arr[first] == arr[first-1]){
+        continue;
+      }
+      for(int second = first+1 ;second < n-2 ;second++){
+        if(second > first +1 && arr[second] == arr[second-1])
+          continue;
+        
+        int left =second +1;
+        int right = n-1;
+        while(left <right){
+          long sum = (long) arr[first] + arr[second]+ arr[left] + arr[right];
+          if(sum <target){
+            left++;
+          }else if(sum >target){
+            right--;
+          }else{
+            answer.add(Arrays.asList(arr[first],arr[second] ,arr[left] ,arr[right]));
+            left++;
+            right--;
+            
+            while(left <right && arr[left] == arr[left-1]){
+              left++;
+            }
+            while(left <right && arr[right] == arr[right+1]){
+              right--;
+            }
+          }
+        }
+      }
+    }
+    System.out.println("Final List is ");
+    if(answer.isEmpty()){
+      System.out.println("No quadruplets found");
+    }else{
+      for(List<Integer> quad: answer){
+        System.out.println(quad);
+      }
     }
   }
 }
