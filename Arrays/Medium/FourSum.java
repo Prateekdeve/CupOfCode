@@ -84,7 +84,7 @@ public class FourSum{
     }
   }
 
-  // Optimal Approach  =>
+  // Optimal Approach  => O(n^3)
   static void Optimal(int arr[] ,int n ,int target){
     List<List<Integer>> answer = new ArrayList<>();
 
