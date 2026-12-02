@@ -31,7 +31,7 @@ public class MajorityElementII {
         }
       }
 
-      if(frequency >candidate && !result.contains(candidate)){
+      if(frequency >threshold && !result.contains(candidate)){
         result.add(candidate);
       }
 
@@ -45,7 +45,7 @@ public class MajorityElementII {
     System.out.println("Majority Elements are ="+result);
   }
 
-  
+
   static void BetterMap(int arr[] ,int n){
     TreeMap<Integer ,Integer> frequency = new TreeMap<>();
     List<Integer> answer = new ArrayList<>();
