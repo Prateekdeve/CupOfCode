@@ -14,6 +14,8 @@ public class MajorityElementII {
     }
 
     BruteForce(arr ,n);
+    
+    BetterMap(arr ,n);
 
   }
   static void BruteForce(int arr[] ,int n){
@@ -41,5 +43,26 @@ public class MajorityElementII {
 
     // Printing the result list
     System.out.println("Majority Elements are ="+result);
+  }
+
+  
+  static void BetterMap(int arr[] ,int n){
+    TreeMap<Integer ,Integer> frequency = new TreeMap<>();
+    List<Integer> answer = new ArrayList<>();
+    int threshold = n/3;
+
+    for(int value:arr){
+      frequency.put(value ,frequency.getOrDefault(value ,0)+1);
+    }
+    for(Map.Entry<Integer ,Integer> entry :frequency.entrySet()){
+      if(entry.getValue() > threshold){
+        answer.add(entry.getKey());
+      }
+      if(answer.size() == 2){
+        break;
+      }
+    }
+
+    System.out.println("Final List="+answer);
   }
 }
