@@ -44,8 +44,26 @@ public class MissingAndElement{
     System.out.println("Missing Element "+missing+" and repeating element is "+ repeating);
   }
 
+  // Frequency Array
   static void BetterApproach(int arr[] ,int n){
     int missing = -1;
     int repeating = -1;
+
+    int freqArr[] = new int[n+1];
+    for(int value :arr){
+      freqArr[value]++;
+    }
+
+    for(int value = 1;value <=n ;value++){
+      if(freqArr[value] >1 ){
+        repeating = value;
+      }else if(freqArr[value] == 0){
+        missing = value;
+
+      }
+
+    }
+
+    System.out.println("Missing ="+missing+" Repeating ="+repeating);
   }
 }
