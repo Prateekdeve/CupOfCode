@@ -16,6 +16,29 @@ public class MissingAndElement{
   }
 
   static void BruteMissingRepeating(int arr[] ,int n){
-    
+    int missing = -1;
+    int repeating = -1;
+
+    for (int candidate = 0; candidate< n; candidate++) {
+      int frequency = 0;
+      for(int value :arr){
+        if(value == candidate){
+          frequency++;
+        }
+        
+      }
+      // Repeating element 
+      if(frequency == 2){
+        repeating = candidate;
+      }
+
+      // Missing Element
+      else if(frequency == 0){
+        missing = candidate;
+      }
+      
+    }
+
+    System.out.println("Missing Element "+missing+" and repeating element is "+ repeating);
   }
 }
