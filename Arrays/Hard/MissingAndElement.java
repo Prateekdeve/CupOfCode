@@ -19,7 +19,7 @@ public class MissingAndElement{
     int missing = -1;
     int repeating = -1;
 
-    for (int candidate = 0; candidate< n; candidate++) {
+    for (int candidate = 1; candidate <=n; candidate++) {
       int frequency = 0;
       for(int value :arr){
         if(value == candidate){
@@ -28,7 +28,7 @@ public class MissingAndElement{
         
       }
       // Repeating element 
-      if(frequency == 2){
+      if(frequency > 1){
         repeating = candidate;
       }
 
