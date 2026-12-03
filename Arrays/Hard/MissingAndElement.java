@@ -11,7 +11,9 @@ public class MissingAndElement{
       arr[i] = sc.nextInt();
     }
 
-    BruteMissingRepeating(arr ,n);
+    // BruteMissingRepeating(arr ,n);
+
+    BetterApproach(arr ,n);
     sc.close();
   }
 
@@ -40,5 +42,10 @@ public class MissingAndElement{
     }
 
     System.out.println("Missing Element "+missing+" and repeating element is "+ repeating);
+  }
+
+  static void BetterApproach(int arr[] ,int n){
+    int missing = -1;
+    int repeating = -1;
   }
 }
