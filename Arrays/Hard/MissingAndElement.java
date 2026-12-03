@@ -14,6 +14,8 @@ public class MissingAndElement{
     // BruteMissingRepeating(arr ,n);
 
     BetterApproach(arr ,n);
+
+    OptimalApproach(arr ,n);
     sc.close();
   }
 
@@ -65,5 +67,53 @@ public class MissingAndElement{
     }
 
     System.out.println("Missing ="+missing+" Repeating ="+repeating);
+  }
+
+  static void OptimalApproach(int arr[] ,int n){
+    
+    int xorAll = 0;
+    for(int value: arr) xorAll ^= value;
+    for(int value =1 ;value <= n; value++){
+      xorAll ^= value;
+    } 
+    int rightmostSetBit = xorAll & -xorAll;
+    int first =0;
+    int second =0;
+
+    // Partition the input according to the differing bit
+    for(int value:arr){
+      // Place value in group selected by different bi
+      if((value & rightmostSetBit) != 0){
+        first ^= value;
+      }else{
+        second ^= value;
+      }
+    }
+
+    // Partition the expected range in the same way.
+    for(int value =1;value <= n;value++){
+      if((value & rightmostSetBit) !=0){
+        first ^= value;
+      }else{
+        second ^= value;
+      }
+    }
+    // Determine which survivor appears twice actually
+    int firstCount =0;
+    for(int value :arr){
+      // Count how often the first result appears in the input.
+      if(value == first){
+        firstCount++;
+      }
+    }
+
+    // Return the result that appears twice as the duplicate
+    if(firstCount == 2){
+      System.out.println("Repeating Number:"+first);
+      System.out.println("Missing Number:"+second);
+    }else{
+      System.out.println("Repeating Number:"+second);
+      System.out.println("Missing Number:"+first);
+    }
   }
 }
