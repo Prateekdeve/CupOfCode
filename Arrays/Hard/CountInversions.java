@@ -18,6 +18,8 @@ public class CountInversions{
     OptimalMergeSortApproach(arr , n);
     sc.close();
   }
+
+  // MergeSort Code
   static private int mergeSort(int[] arr ,int left ,int right){
     // Range with 0 or value has no invesions
     if(left >= right){
