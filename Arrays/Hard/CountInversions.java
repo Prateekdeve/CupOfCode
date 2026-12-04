@@ -18,9 +18,47 @@ public class CountInversions{
     OptimalMergeSortApproach(arr , n);
     sc.close();
   }
+  // Merge and Count Code
+  private int mergeAndCount(int[] arr ,int left ,int mid ,int right){
+    int[] merged = new int[right-left+1];
+    int first = left;
+    int second = mid+1;
+    int index = 0;
+    int inversions = 0;
 
+    // Combine both sorted halves and count cross inversions.
+    while(first <= mid && second <= right){
+      // Choodse the left value when it is not greater ; otherwise the right one
+      if(arr[first] <= arr[second]){
+        merged[index] = arr[first];
+        first++;
+      }else{
+        inversions += mid- first +1;
+        merged[index] = arr[second];
+        second++;
+      }
+      index++;
+    }
+    // Copy any values still remaining in the left half
+    while(first <= mid){
+      merged[index] = arr[first];
+      first++;
+      index++;
+    }
+    // Copy any values still remaining in the right half
+    while(second <= right){
+      merged[index]= arr[second];
+      second++;
+      index++;
+    }
+    // Move the sorted values back into the active range
+    for(int current =0;current<merged.length;current++){
+      arr[left+current] = merged[current];
+    }
+    return inversions;
+  }
   // MergeSort Code
-  static private int mergeSort(int[] arr ,int left ,int right){
+  private int mergeSort(int[] arr ,int left ,int right){
     // Range with 0 or value has no invesions
     if(left >= right){
       return 0;
@@ -37,6 +75,8 @@ public class CountInversions{
 
     return inversions;
   }
+
+  
   static void BruteForce(int arr[] ,int n){
     int inversions = 0;
     for(int left =0;left <n ;left++){
