@@ -15,11 +15,13 @@ public class CountInversions{
 
     BruteForce(arr ,n);
 
-    OptimalMergeSortApproach(arr , n);
+    int result = OptimalMergeSortApproach(arr , n);
+    System.out.println("Result is"+result);
+    
     sc.close();
   }
   // Merge and Count Code
-  private int mergeAndCount(int[] arr ,int left ,int mid ,int right){
+  private static int mergeAndCount(int[] arr ,int left ,int mid ,int right){
     int[] merged = new int[right-left+1];
     int first = left;
     int second = mid+1;
@@ -58,7 +60,7 @@ public class CountInversions{
     return inversions;
   }
   // MergeSort Code
-  private int mergeSort(int[] arr ,int left ,int right){
+  private static int mergeSort(int[] arr ,int left ,int right){
     // Range with 0 or value has no invesions
     if(left >= right){
       return 0;
@@ -89,8 +91,11 @@ public class CountInversions{
     System.out.print("No of inversions ="+inversions);
   }
 
-  
-  static void OptimalMergeSortApproach(int arr[] ,int n){
-    int
+  // Optimal Approach -> Merge Sort
+  static int OptimalMergeSortApproach(int arr[] ,int n){
+    if(arr.length <= 1){
+      return 0;
+    }
+    return mergeSort(arr ,0 ,arr.length-1);
   }
 }
