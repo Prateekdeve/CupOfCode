@@ -22,8 +22,11 @@ public class CountInversions{
     int inversions = 0;
     for(int left =0;left <n ;left++){
       for(int right = left+1; right <n; right++){
-        
+        if(arr[left] > arr[right]){
+          inversions++;
+        }
       }
     }
+    System.out.print("No of inversions ="+inversions);
   }
 }
