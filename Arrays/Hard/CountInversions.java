@@ -3,7 +3,7 @@ public class CountInversions{
   public static void main(String[] args) {
     int n;
     Scanner sc = new Scanner(System.in);
-    System.out.print"Enter array size:");
+    System.out.print("Enter array size:");
     n = sc.nextInt();
 
     int arr[] = new int[n];
@@ -16,5 +16,14 @@ public class CountInversions{
     BruteForce(arr ,n);
 
     sc.close();
+  }
+
+  static void BruteForce(int arr[] ,int n){
+    int inversions = 0;
+    for(int left =0;left <n ;left++){
+      for(int right = left+1; right <n; right++){
+        
+      }
+    }
   }
 }
