@@ -47,5 +47,20 @@ public class ReversePairUsingMergeSort{
   }
 
   // MergeSort Code
+  private int mergeSort(int[] arr ,int left ,int right){
+    if(left >= right){r
+      return 0;
+    }
+    int mid = left+(right -left)/2;
+    int pairs =0;
+    
+    pairs += mergeSort(arr, left, mid);
+    pairs += mergeSort(arr, mid+1, right);
+    pairs += countCrossPairs(arr ,left ,mid ,right);
+    mergeSortedHalves(arr ,left,mid,right);
+
+    return pairs;
+  }
   
+
 }
