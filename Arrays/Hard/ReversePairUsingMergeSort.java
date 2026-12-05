@@ -11,7 +11,9 @@ public class ReversePairUsingMergeSort{
       nums[i] = sc.nextInt();
     }
 
-    BruteForce(nums ,n);
+    //BruteForce(nums ,n);
+
+    OptimalMSort(nums,n);
     sc.close();
   }
 
@@ -33,4 +35,17 @@ public class ReversePairUsingMergeSort{
     }
     System.out.println("Value of pairs is "+pairs);
   }
+
+  static int OptimalMSort(int nums[] ,int n){
+    int[] arr = Arrays.copyOf(nums ,nums.length);
+
+    // Arrays with fewer than two values cannot form a pair
+    if(n <2){
+      return 0;
+    } 
+    return mergeSort(arr ,0 ,n-1);
+  }
+
+  // MergeSort Code
+  
 }
