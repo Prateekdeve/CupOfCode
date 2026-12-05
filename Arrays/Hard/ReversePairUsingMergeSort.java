@@ -16,6 +16,21 @@ public class ReversePairUsingMergeSort{
   }
 
   static void BruteForce(int nums[] ,int n){
+    int pairs =0;
 
+    for(int left =0;left <n; left++){
+      long leftValue = nums[left];
+
+      //Check only positions that appear after the left index.
+      for(int right = left+1 ;right <n;right++){
+        long doubleRight = 2L *nums[right];
+
+        // Reverse pair needs the left value to be more than twice right value
+        if(leftValue >doubleRight){
+          pairs++;
+        }
+      }
+    }
+    System.out.println("Value of pairs is "+pairs);
   }
 }
