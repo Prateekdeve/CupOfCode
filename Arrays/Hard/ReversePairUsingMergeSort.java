@@ -13,7 +13,8 @@ public class ReversePairUsingMergeSort{
 
     //BruteForce(nums ,n);
 
-    OptimalMSort(nums,n);
+    int pairs =OptimalMSort(nums,n);
+    System.out.println("Pairs ="+pairs);
     sc.close();
   }
 
@@ -47,8 +48,8 @@ public class ReversePairUsingMergeSort{
   }
 
   // MergeSort Code
-  private int mergeSort(int[] arr ,int left ,int right){
-    if(left >= right){r
+  private static int mergeSort(int[] arr ,int left ,int right){
+    if(left >= right){
       return 0;
     }
     int mid = left+(right -left)/2;
@@ -61,6 +62,57 @@ public class ReversePairUsingMergeSort{
 
     return pairs;
   }
-  
+  // Return cross pairs
+  private static int countCrossPairs(int[] arr ,int left ,int mid ,int right){
+    int pairs =0;
+    int rightPointer = mid+1;
+    
+    //Count how many right-half values are valid 
+    for(int leftPointer = left;leftPointer <= mid; leftPointer++){
+      long leftValue = arr[leftPointer];
+      // Move accross right-half values that satisfy the reverse-pair condition
+      while(rightPointer <= right && leftValue > 2L * arr[rightPointer]){
+        rightPointer++;
+      }
+      pairs += rightPointer -(mid+1);
+    }
+    return pairs;
+  }
 
+  // Merge two sorted halves into one sorted range
+  private  static void mergeSortedHalves(int[] arr ,int left ,int mid ,int right){
+    int[] merged = new int[right -left+1];
+    int first = left;
+    int second = mid+1;
+    int write = 0;
+    
+    // Merge the smaller available value from the two halves
+    while(first<= mid && second <= right){
+      if(arr[first] <= arr[second]){
+        merged[write] = arr[first];
+        first++;
+
+      }else{
+        merged[write] = arr[second];
+        second++;
+      }
+      write++;
+    }
+
+    // Copy remaining value to left half
+    while(first <= mid){
+      merged[write] = arr[first];
+      first++;
+      write++;
+    }
+    // Copy any remaining values from the left half
+    while(second <= right){
+      merged[write] = arr[second];
+      second++;
+      write++;
+    }
+    for(int index =0;index <merged.length;index++){
+      arr[left+index] = merged[index];
+    }
+  }
 }
